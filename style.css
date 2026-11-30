@@ -918,3 +918,28 @@ body.lx-open .opt-switch{display:none}
   .facts.facts-4 div{padding-right:10px}
   .facts.facts-4 dd{margin-left:0;margin-right:0}
 }
+
+/* 30/11 (8) — điện thoại: BỎ vuốt ngang. Ảnh thêm xếp lưới 2 cột theo chiều cuộn dọc,
+   ảnh nào cũng thấy được khi lướt xuống; bấm ảnh vẫn xem lớn đủ khung. */
+@media (max-width:860px){
+  .sc-sk .sk-more{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+    overflow:visible!important;padding:0!important;margin:22px 0 0!important;scroll-snap-type:none}
+  .sc-sk .sk-more .ph,.sc-sk .sk-more .ph.is-v{flex:none;width:100%!important;max-width:none;margin:0!important;
+    aspect-ratio:4/5;align-self:stretch!important}
+  .sc-sk .sk-more .ph:last-child:nth-child(odd){grid-column:1 / -1;aspect-ratio:16/10}
+  .sc-sk .sk-more .ph img,.hs-track .ph img{object-position:center 30%}
+  .sk-hint{display:none!important}
+
+  .k-cuon{margin-left:0;margin-right:0}
+  .hs-in{overflow:visible;scroll-snap-type:none;padding:0}
+  .hs-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0}
+  .hs-track .hs-cap{grid-column:1 / -1;flex:none;padding:0 0 22px!important}
+  .hs-track .ph,.hs-track .ph.up{--hh:auto;height:auto;width:100%;max-width:none;aspect-ratio:4/5;margin:0!important;align-self:stretch}
+  .hs-track .hs-cap+.ph{grid-column:1 / -1;aspect-ratio:var(--ar)}
+  .hs-track .ph:last-child:nth-child(odd){grid-column:1 / -1;aspect-ratio:16/10}
+  .hint-m{display:none!important}
+}
+@media (max-width:860px){
+  .sc-sk .sk-more .ph{grid-column:auto!important;grid-row:auto!important}
+  .sc-sk .sk-more .ph:last-child:nth-child(odd){grid-column:1 / -1!important}
+}
