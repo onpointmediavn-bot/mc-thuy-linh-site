@@ -1077,3 +1077,41 @@ body.lx-open .opt-switch{display:none}
   --gold-grad:linear-gradient(100deg,#8e97a8 0%,#c3cad7 14%,#eef2f8 28%,#ffffff 38%,#d3d9e4 50%,#9fa9bb 64%,#e2e7ef 80%,#ffffff 90%,#b4bccb 100%);
   --gold-line:linear-gradient(90deg,transparent,#9aa4b6 15%,#ffffff 50%,#9aa4b6 85%,transparent)}
 .btn,.btn:hover{color:#121826}
+
+/* 01/12 — ĐẦU CHƯƠNG I, II, III: dải nền riêng (ảnh sân khấu mờ phủ xanh nhung + 2 chỉ bạc) để phân chia rõ */
+.chap.has-bg{isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:clamp(360px,62vh,620px);margin:clamp(40px,5vw,80px) 0 clamp(48px,6vw,90px)}
+.chap.has-bg>*:not(.chap-bg){position:relative;z-index:2}
+.chap-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.chap-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.5) contrast(1.05) blur(1.5px);transform:scale(1.06)}
+.chap-bg::before{content:'';position:absolute;inset:0;z-index:1;background:rgba(28,52,170,.38);mix-blend-mode:color}
+.chap-bg::after{content:'';position:absolute;inset:0;z-index:1;
+  background:radial-gradient(60% 70% at 50% 50%,rgba(6,10,34,.15),rgba(6,10,34,.75) 100%),
+             linear-gradient(180deg,rgba(6,10,34,.9) 0%,rgba(6,10,34,.25) 22%,rgba(6,10,34,.25) 78%,rgba(6,10,34,.95) 100%)}
+.chap.has-bg::before,.chap.has-bg::after{content:''!important;display:block!important;position:absolute;left:0;right:0;width:auto;height:1px;
+  top:auto;bottom:auto;z-index:2;background:var(--gold-line);opacity:.8}
+.chap.has-bg::before{top:0}
+.chap.has-bg::after{bottom:0}
+.chap.has-bg .chap-title{text-shadow:0 4px 30px rgba(0,0,0,.6)}
+@media (max-width:860px){
+  .chap.has-bg{min-height:clamp(300px,52vh,440px)}
+  .chap-bg img{filter:grayscale(.55) brightness(.5) blur(1px)}
+}
+
+/* 01/12 (2) — ĐẦU CHƯƠNG GỌN: dải mỏng có nền riêng (không ảnh), số La Mã + tên trên một hàng, cao ~1/5 màn hình */
+.chap.chap-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:clamp(16px,2vw,30px);row-gap:4px;
+  min-height:0;margin:clamp(36px,4vw,64px) 0 clamp(36px,4vw,64px);padding:clamp(26px,3vw,40px) var(--gut)!important;
+  background:linear-gradient(90deg,rgba(14,24,80,.2),rgba(32,56,170,.42) 50%,rgba(14,24,80,.2));text-align:left}
+.chap.chap-band::before,.chap.chap-band::after{content:''!important;display:block!important;position:absolute;left:0;right:0;width:auto;height:1px;
+  top:auto;bottom:auto;z-index:2;background:var(--gold-line);opacity:.85}
+.chap.chap-band::before{top:0}
+.chap.chap-band::after{bottom:0}
+.chap.chap-band .chap-roman{display:inline-block;font-size:clamp(44px,4.6vw,72px)!important;line-height:1;padding:0}
+.chap.chap-band .chap-title{display:inline-block;font-size:clamp(34px,3.8vw,58px)!important;line-height:1.1;padding:0}
+.chap.chap-band .chap-en{flex-basis:100%;text-align:center;margin:2px 0 0}
+@media (max-width:860px){
+  .chap.chap-band{padding:20px var(--gut)!important;margin:28px 0}
+  .chap.chap-band .chap-roman{font-size:40px!important}
+  .chap.chap-band .chap-title{font-size:30px!important}
+  .chap.chap-band .chap-en{font-size:10px}
+}
