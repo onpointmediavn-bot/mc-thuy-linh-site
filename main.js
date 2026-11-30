@@ -201,3 +201,51 @@
     f.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   });
 })();
+
+/* 30/11 (3): hiệu ứng chương trình — hiện dần, trôi lớp, cuộn ngang ghim */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll('.fx, .pg-cap2');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('is-in'));
+  if (reduce) return;
+  const desk = matchMedia('(min-width: 861px)');
+  const par = [...document.querySelectorAll('[data-par]')].filter(el => +el.dataset.par);
+  const hs = [...document.querySelectorAll('.k-cuon .hs')].map(h => ({ h, inner: h.querySelector('.hs-in'), track: h.querySelector('.hs-track'), dist: 0 }));
+  const size = () => {
+    hs.forEach(o => {
+      if (!desk.matches) { o.h.style.height = ''; o.h.classList.remove('is-pin'); o.track.style.transform = ''; return; }
+      o.dist = Math.max(0, o.track.scrollWidth - innerWidth);
+      o.h.style.height = (o.dist + innerHeight) + 'px';
+      o.h.classList.add('is-pin');
+    });
+  };
+  let tick = false;
+  const frame = () => {
+    tick = false;
+    if (!desk.matches) return;
+    const vh = innerHeight;
+    par.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const off = (r.top + r.height / 2 - vh / 2);
+      el.style.translate = `0 ${(off * +el.dataset.par).toFixed(1)}px`;
+    });
+    hs.forEach(o => {
+      const r = o.h.getBoundingClientRect();
+      const span = o.h.offsetHeight - vh;
+      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+      o.track.style.transform = `translate3d(${(-o.dist * p).toFixed(1)}px,0,0)`;
+      o.inner.style.setProperty('--p', p.toFixed(3));
+    });
+  };
+  const req = () => { if (!tick) { tick = true; requestAnimationFrame(frame); } };
+  size(); frame();
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', () => { size(); req(); });
+  addEventListener('load', () => { size(); req(); });
+})();
