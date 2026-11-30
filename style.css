@@ -1115,3 +1115,22 @@ body.lx-open .opt-switch{display:none}
   .chap.chap-band .chap-title{font-size:30px!important}
   .chap.chap-band .chap-en{font-size:10px}
 }
+
+/* 01/12 — ĐẦU CHƯƠNG KIỂU B: khung chỉ bạc + kim cương (người dùng chọn) */
+.chap.chap-band::before,.chap.chap-band::after{display:none!important}
+.chap.chap-band .chap-roman{-webkit-text-fill-color:currentColor;background:none!important;filter:none;animation:none!important}
+.chap.chap-band{flex-direction:column;row-gap:10px;padding:clamp(36px,4vw,56px) var(--gut)!important;text-align:center;
+  background:
+    linear-gradient(90deg,transparent 4%,rgba(228,234,246,.5) 22%,rgba(228,234,246,.5) 33%,transparent 33.2%,transparent 66.8%,rgba(228,234,246,.5) 67%,rgba(228,234,246,.5) 78%,transparent 96%) center 50%/100% 1px no-repeat,
+    radial-gradient(36% 130% at 50% 50%,rgba(70,100,230,.22),transparent 70%),
+    linear-gradient(90deg,rgba(3,5,18,.2),rgba(3,5,18,.7) 50%,rgba(3,5,18,.2))!important}
+.chap.chap-band .chap-roman{font:400 15px/1 var(--disp)!important;letter-spacing:.35em;color:var(--acc)}
+.chap.chap-band .chap-roman::before,.chap.chap-band .chap-roman::after{content:'';display:inline-block;width:6px;height:6px;transform:rotate(45deg);background:var(--gold-grad);vertical-align:middle;margin:0 16px 2px}
+.chap.chap-band .chap-title{font:400 clamp(32px,3.6vw,54px)/1.1 var(--disp)!important;padding:10px clamp(26px,3vw,48px)!important;
+  border-top:1px solid rgba(228,234,246,.6);border-bottom:1px solid rgba(228,234,246,.6)}
+.chap.chap-band .chap-en{font-size:10px;letter-spacing:.5em;opacity:.7;margin:0}
+@media (max-width:860px){
+  /* điện thoại: bỏ đường chỉ ngang giữa (đè lên chữ khi tên dài) */
+  .chap.chap-band{background:radial-gradient(60% 130% at 50% 50%,rgba(70,100,230,.22),transparent 70%),
+    linear-gradient(90deg,rgba(3,5,18,.2),rgba(3,5,18,.7) 50%,rgba(3,5,18,.2))!important}
+}
