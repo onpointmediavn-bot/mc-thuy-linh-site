@@ -283,3 +283,37 @@
   }, { threshold: 0.6 });
   items.forEach(function (o) { io.observe(o.el); });
 })();
+
+/* 01/12 — ĐIỆN THOẠI: nút chọn kiểu xem ảnh chương trình — "Dọc" (khung sân khấu) / "Ngang" (như máy tính). Nhớ lựa chọn. */
+(function () {
+  var progs = document.getElementById('chuong-trinh');
+  if (!progs) return;
+  var root = document.documentElement, KEY = 'mcl-view';
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  var box = document.createElement('div');
+  box.className = 'view-tg';
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', 'Kiểu xem ảnh');
+  box.innerHTML = '<span class="view-lb">Xem ảnh</span>' +
+    '<button type="button" data-v="doc">Dọc</button><button type="button" data-v="ngang">Ngang</button>';
+  document.body.appendChild(box);
+  function apply(v, keepPlace) {
+    var anchor = null, top = 0;
+    if (keepPlace) {  // giữ nguyên chương trình đang xem khi đổi kiểu
+      var arts = progs.querySelectorAll('.pg-v3');
+      for (var i = 0; i < arts.length; i++) { var r = arts[i].getBoundingClientRect(); if (r.bottom > 80) { anchor = arts[i]; top = r.top; break; } }
+    }
+    root.classList.toggle('m-ngang', v === 'ngang');
+    [].forEach.call(box.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
+    if (anchor) window.scrollTo({ top: window.scrollY + anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+  }
+  apply(get() === 'ngang' ? 'ngang' : 'doc', false);
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    set(b.dataset.v); apply(b.dataset.v, true);
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { box.classList.toggle('is-on', en[0].isIntersecting); }, { rootMargin: '-30% 0px -30% 0px' }).observe(progs);
+  } else box.classList.add('is-on');
+})();
