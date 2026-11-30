@@ -1016,3 +1016,7 @@ body.lx-open .opt-switch{display:none}
   #chuong-trinh .pg-v3 .m-swipe-hint{display:block;grid-column:1 / -1;margin:-4px 0 0;font:600 12px/1.4 var(--sans);
     letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
 }
+
+/* 01/12 — số thứ tự chương trình nhỏ lại (trước: 96–170px máy tính, 88px điện thoại) */
+.pg-v3 .pg-big{font-size:clamp(54px,4.6vw,84px)!important;margin-bottom:2px!important}
+@media (max-width:860px){.pg-v3 .pg-big{font-size:52px!important;margin-bottom:0!important}}
