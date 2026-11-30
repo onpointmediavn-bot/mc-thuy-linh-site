@@ -614,3 +614,67 @@ body.lx-open .opt-switch{display:none}
 
 /* 30/11: bỏ rèm kéo mở ở đầu các chương lớn (Truyền hình · Sự kiện · Chính luận) — chỉ giữ tiêu đề */
 .chap::before,.chap::after{content:none!important;display:none!important}
+
+/* ===== 30/11: BỐ CỤC ẢNH CHƯƠNG TRÌNH MỚI — ảnh lớn theo hàng, giữ tỉ lệ thật ===== */
+.pg-new .pg-head{max-width:900px;margin:0 0 clamp(20px,2.4vw,34px)}
+.pg-rows{display:flex;flex-direction:column;gap:clamp(10px,1.1vw,16px)}
+.jr{--g:clamp(10px,1.1vw,16px);--hmax:min(640px,78vh);display:flex;gap:var(--g);width:100%;
+  max-width:calc(var(--hmax) * var(--sum) + var(--g) * (var(--n) - 1));margin:0 auto}
+.jr-it,.jr-t{flex:var(--ar) 1 0;aspect-ratio:var(--ar);min-width:0;position:relative}
+.jr-it{display:block;padding:0;border:0;overflow:hidden;cursor:zoom-in;background:var(--bg2);box-shadow:var(--ring),var(--shadow)}
+.jr-it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.jr-it:hover img{transform:scale(1.04)}
+/* ô tên chương trình (kiểu tạp chí) */
+.jr-t{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,2vw,30px);overflow:hidden;
+  background:radial-gradient(90% 70% at 30% 0,rgba(80,120,255,.28),transparent 70%),
+    repeating-linear-gradient(90deg,var(--velvet-1) 0,var(--velvet-2) 9%,var(--velvet-3) 13%,var(--velvet-4) 18%,var(--velvet-1) 24%);
+  box-shadow:inset 0 0 0 1px rgba(233,201,139,.65),inset 0 0 0 7px rgba(6,10,34,.55),inset 0 0 0 8px rgba(233,201,139,.35),var(--shadow)}
+.jr-t .jr-no{position:absolute;top:clamp(8px,1vw,16px);right:clamp(12px,1.4vw,22px);font:300 clamp(64px,8vw,130px)/1 var(--disp);
+  color:transparent;-webkit-text-stroke:1px rgba(233,201,139,.55)}
+.jr-t .pg-title{position:relative;font-size:clamp(22px,2.1vw,34px)}
+.jr-t .pg-title.is-long{font-size:clamp(19px,1.6vw,26px)}
+.jr-t .pg-kicker{position:relative}
+/* Mở màn: hàng đầu là ảnh toàn cảnh điện ảnh */
+.k-mo-man .jr:first-child{--hmax:min(600px,74vh)}
+/* So le: hàng lệch trái/phải, ảnh thứ hai thụt xuống */
+.k-so-le .pg-rows{gap:clamp(18px,2.4vw,34px)}
+.k-so-le .jr{max-width:min(calc(var(--hmax) * var(--sum) + var(--g) * (var(--n) - 1)),92%)}
+.k-so-le .jr:nth-child(odd){margin-left:0}
+.k-so-le .jr:nth-child(even){margin-right:0}
+.k-so-le .jr>*:nth-child(2){transform:translateY(clamp(20px,3vw,48px))}
+.k-so-le .pg-rows{padding-bottom:clamp(20px,3vw,48px)}
+.k-so-le:nth-of-type(even) .pg-head{margin-left:auto;text-align:right}
+.k-so-le:nth-of-type(even) .pg-head .pg-kicker{justify-content:flex-end}
+/* Dải phim: ảnh cao cuộn ngang */
+.film{display:flex;gap:clamp(10px,1.1vw,16px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+  margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 6px;cursor:grab}
+.film::-webkit-scrollbar{display:none}
+.film .jr-it{flex:0 0 auto;height:clamp(340px,62vh,580px);width:auto;scroll-snap-align:start}
+.film-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.film-btn{width:46px;height:46px;border:1px solid var(--acc);background:transparent;color:var(--acc);font:400 18px/1 var(--sans);cursor:pointer;transition:background .3s,color .3s}
+.film-btn:hover{background:var(--acc);color:var(--bg)}
+.film-hint{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--acc);opacity:.8}
+.film.is-drag{cursor:grabbing;scroll-snap-type:none}
+
+@media (max-width:760px){
+  .jr{flex-wrap:wrap;max-width:none!important;margin:0!important;--g:10px}
+  .jr-it{flex:1 1 100%}
+  .jr-it.is-v{flex:1 1 calc(50% - 5px)}
+  .jr-t{flex:1 1 100%;aspect-ratio:auto;min-height:0;padding:26px 22px 22px}
+  .jr-t .jr-no{font-size:64px}
+  .k-so-le .jr>*:nth-child(2){transform:none}
+  .k-so-le .pg-rows{padding-bottom:0;gap:10px}
+  .k-mo-man .jr:first-child .jr-it{aspect-ratio:1.5}
+  .k-so-le:nth-of-type(even) .pg-head{text-align:left;margin-left:0}
+  .k-so-le:nth-of-type(even) .pg-head .pg-kicker{justify-content:flex-start}
+  .film .jr-it{height:min(62svh,440px)}
+  .film-hint{letter-spacing:.16em}
+}
+@media (max-width:760px){
+  .pg-rows{flex-direction:row;flex-wrap:wrap;gap:10px}
+  .jr{display:contents}
+  .jr-t{order:-1}
+}
+/* dải phim: mỗi ảnh giữ đúng tỉ lệ, không rộng quá màn hình */
+.film .jr-it{height:auto;aspect-ratio:var(--ar);width:min(calc(clamp(340px,62vh,580px) * var(--ar)),88vw)}
+@media (max-width:760px){.film .jr-it{height:auto;width:min(calc(min(58svh,420px) * var(--ar)),86vw)}}

@@ -187,3 +187,17 @@
   openFor(location.hash);
   window.__tl = 1;   // báo cho trang biết hiệu ứng đã chạy xong (không thì sau 4 giây trang tự hiện hết nội dung)
 })();
+
+/* 30/11: dải phim — nút trước/sau + kéo bằng chuột */
+(() => {
+  document.querySelectorAll('.k-dai-phim').forEach(pg => {
+    const f = pg.querySelector('.film'); if (!f) return;
+    pg.querySelectorAll('.film-btn').forEach(b => b.addEventListener('click', () =>
+      f.scrollBy({ left: +b.dataset.dir * f.clientWidth * 0.7, behavior: 'smooth' })));
+    let down = false, x0 = 0, s0 = 0, moved = false;
+    f.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = f.scrollLeft; });
+    window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moved = true; f.classList.add('is-drag'); } f.scrollLeft = s0 - dx; });
+    window.addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => f.classList.remove('is-drag'), 0); });
+    f.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  });
+})();
