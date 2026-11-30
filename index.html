@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Encode+Sans:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="preload" as="image" href="assets/cutouts/hero-sm.webp" imagesrcset="assets/cutouts/hero-sm.webp 340w, assets/cutouts/hero.webp 764w" imagesizes="(max-width: 760px) 90vw, 40vw">
+<link rel="preload" as="image" href="assets/cutouts/hero-b-sm.webp" imagesrcset="assets/cutouts/hero-b-sm.webp 379w, assets/cutouts/hero-b.webp 853w" imagesizes="(max-width: 760px) 90vw, 40vw">
 <link rel="stylesheet" href="style.css?v=7a13393a">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__tl)document.documentElement.classList.remove('js')},4000)</script>
 </head>
@@ -30,29 +30,22 @@
 </header>
 
 <main id="main">
-<section class="hero" id="top" data-ch="0" aria-label="Giới thiệu">
-  <div class="hero-stage" aria-hidden="true">
-    <div class="valance"></div>
-    <div class="spot spot-a"></div><div class="spot spot-b"></div>
-    <div class="arch"></div>
-    <div class="floor"></div>
-    
-  </div>
-  <p class="hero-name" aria-hidden="true"><span>Thuỳ</span><span>Linh</span></p>
-  <img class="hero-cut" src="assets/cutouts/hero-sm.webp" srcset="assets/cutouts/hero-sm.webp 340w, assets/cutouts/hero.webp 764w" sizes="(max-width: 760px) 90vw, 40vw" width="764" height="1800" fetchpriority="high" alt="MC Thuỳ Linh trong đầm dạ hội đính kết ánh champagne">
-  <div class="hero-copy">
-    <div class="hero-txt">
-      <h1><span class="hk">MC · Người dẫn chương trình</span><span class="sr">MC Thuỳ Linh</span></h1>
-      <p class="hero-fields"><span>Sự kiện</span><span>Chính luận</span><span>Truyền hình</span></p>
-    </div>
-    <div class="hero-cta">
+<section class="hero hero-clean" id="top" data-ch="0" aria-label="Giới thiệu">
+  <div class="hc-copy">
+    <p class="eyebrow hc-eyebrow">MC · Người dẫn chương trình</p>
+    <h1 class="hc-name"><span class="sr">MC </span>Thuỳ <em>Linh</em></h1>
+    <p class="hc-fields"><span>Sự kiện</span><span>Chính luận</span><span>Truyền hình</span></p>
+    <div class="hc-cta">
       <a class="btn" href="#truyen-hinh">Xem chương trình</a>
       <a class="btn btn-o" href="#lien-he">Liên hệ đặt lịch</a>
     </div>
   </div>
+  <div class="hc-art">
+    <div class="hc-arch" aria-hidden="true"></div>
+    <img class="hc-cut" src="assets/cutouts/hero-b-sm.webp" srcset="assets/cutouts/hero-b-sm.webp 379w, assets/cutouts/hero-b.webp 853w" sizes="(max-width: 860px) 80vw, 36vw" width="853" height="1800" fetchpriority="high" alt="MC Thuỳ Linh trong đầm đỏ nhung">
+  </div>
   <div class="curtain curtain-l" aria-hidden="true"></div>
   <div class="curtain curtain-r" aria-hidden="true"></div>
-  <a class="scroll-cue" href="#ho-so" aria-label="Cuộn xuống phần Hồ sơ"><span></span></a>
 </section>
 
 <section class="about" id="ho-so" data-ch="0" aria-labelledby="h-about">
@@ -405,7 +398,6 @@
   <button class="lx-btn lx-next" type="button" aria-label="Ảnh sau">›</button>
   <button class="lx-close" type="button" aria-label="Đóng">Đóng ✕</button>
 </div>
-<nav class="opt-switch" aria-label="Chọn phương án xem thử"><a href="index.html" aria-current="page">A</a><a href="phuong-an-b.html">B</a></nav>
 <script src="main.js?v=6106b011" defer></script>
 </body>
 </html>
