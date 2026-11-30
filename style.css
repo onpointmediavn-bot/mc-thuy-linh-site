@@ -1059,3 +1059,14 @@ body.lx-open .opt-switch{display:none}
   #chuong-trinh .pg-v3 .sc>.m-swipe{grid-column:1 / -1!important;margin:0 calc(var(--gut) * -1)!important}
   #chuong-trinh .pg-v3 .sc>.m-swipe-hint{grid-column:1 / -1!important;margin:-4px 0 0!important}
 }
+
+/* 01/12 — PHƯƠNG ÁN C: ảnh chương trình bỏ viền vàng, thay bằng quầng sáng xanh nhung như đèn sân khấu.
+   Chỉ áp cho phần chương trình; Hero + Hồ sơ giữ nguyên viền vàng. */
+#chuong-trinh .ph::after,#chuong-trinh .ph.lead::before,#chuong-trinh .sc-fr .ph.lead::before{display:none!important}
+#chuong-trinh .ph{box-shadow:0 0 0 1px rgba(140,165,255,.14),0 0 46px -4px rgba(55,90,235,.75),0 40px 70px -30px rgba(0,0,0,.9)!important}
+#chuong-trinh .fr-cap::before{display:none!important}
+#chuong-trinh .fr-cap{background:radial-gradient(120% 90% at 0% 100%,rgba(60,90,220,.34),rgba(6,10,36,0) 70%)!important}
+#chuong-trinh .is-flip .fr-cap{background:radial-gradient(120% 90% at 100% 100%,rgba(60,90,220,.34),rgba(6,10,36,0) 70%)!important}
+@media (max-width:860px){
+  #chuong-trinh .ph{box-shadow:0 0 0 1px rgba(140,165,255,.14),0 0 30px -4px rgba(55,90,235,.7),0 24px 40px -22px rgba(0,0,0,.9)!important}
+}
