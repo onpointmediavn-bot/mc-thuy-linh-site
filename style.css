@@ -943,3 +943,76 @@ body.lx-open .opt-switch{display:none}
   .sc-sk .sk-more .ph{grid-column:auto!important;grid-row:auto!important}
   .sc-sk .sk-more .ph:last-child:nth-child(odd){grid-column:1 / -1!important}
 }
+
+/* ===== 01/12 — CONCEPT ẢNH TRÊN ĐIỆN THOẠI: "khung sân khấu" =====
+   Ảnh 1 toàn cảnh tràn màn hình (thấy quy mô) · ảnh ngang đủ khung, không cắt (thấy logo kênh)
+   · ảnh dọc thành cặp so le, đầu vòm như cổng sân khấu · số khung 01/07 kiểu bảng tin truyền hình.
+   Máy tính giữ nguyên. */
+.ph-no{display:none}
+@media (max-width:860px){
+  #chuong-trinh .pg-v3 .k-cuon,#chuong-trinh .k-cuon{margin-left:0;margin-right:0}
+  #chuong-trinh .pg-v3 .hs,#chuong-trinh .pg-v3 .hs-in{display:block;position:static;height:auto!important;overflow:visible;padding:0}
+  #chuong-trinh .pg-v3 .sc,#chuong-trinh .pg-v3 .hs-track{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:12px;row-gap:16px;width:100%;height:auto;padding:0!important;transform:none!important;align-items:start}
+  #chuong-trinh .pg-v3 .sk-more{display:contents!important}
+  #chuong-trinh .pg-v3 .sk-hint,#chuong-trinh .pg-v3 .hs-hint,#chuong-trinh .pg-v3 .hs-end{display:none!important}
+  #chuong-trinh .pg-v3 .pg-cap2{order:-1;grid-column:1 / -1!important;grid-row:auto!important;margin:0!important;
+    padding:0 0 10px!important;background:none!important;box-shadow:none!important;flex:none;width:auto}
+  #chuong-trinh .pg-v3 .ph{grid-column:1 / -1!important;grid-row:auto!important;width:100%!important;max-width:none!important;
+    height:auto!important;margin:0!important;align-self:start!important;justify-self:stretch;aspect-ratio:var(--ar)!important;
+    z-index:1;translate:none!important;flex:none}
+  #chuong-trinh .pg-v3 .ph::before{display:none}
+  /* toàn cảnh tràn màn hình */
+  #chuong-trinh .pg-v3 .ph.m-hero{width:100vw!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;margin-bottom:6px!important}
+  #chuong-trinh .pg-v3 .ph.m-hero::after{padding:1.5px 0}
+  #chuong-trinh .pg-v3 .ph.m-hero .ph-no{left:calc(var(--gut) + 4px)}
+  /* cặp ảnh dọc so le */
+  #chuong-trinh .pg-v3 .ph.m-half{grid-column:auto!important}
+  #chuong-trinh .pg-v3 .ph.m-half-b{margin-top:34px!important}
+  #chuong-trinh .pg-v3 .ph.m-half-a{margin-bottom:-34px!important}
+  /* ảnh dọc lẻ: vòm ở giữa */
+  #chuong-trinh .pg-v3 .ph.m-solo{width:76%!important;justify-self:center}
+  /* đầu vòm sân khấu */
+  #chuong-trinh .pg-v3 .ph.m-arch{border-radius:50% 50% 0 0 / 30% 30% 0 0}
+  #chuong-trinh .pg-v3 .ph.m-arch .ph-in,#chuong-trinh .pg-v3 .ph.m-arch::after{border-radius:inherit}
+  #chuong-trinh .pg-v3 .ph.m-half.m-arch{border-radius:50% 50% 0 0 / 26% 26% 0 0}
+  /* số khung kiểu bảng tin */
+  #chuong-trinh .pg-v3 .ph-no{display:block;position:absolute;left:10px;bottom:9px;z-index:4;pointer-events:none;
+    font:600 11px/1 var(--sans);letter-spacing:.18em;color:#fff7dc;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+  #chuong-trinh .pg-v3 .ph-no i{font-style:normal;opacity:.6}
+  #chuong-trinh .pg-v3 .ph-no::before{content:'';display:inline-block;width:14px;height:1.5px;margin:0 7px 3px 0;vertical-align:middle;background:var(--gold-grad)}
+  /* hiện ảnh: ảnh nằm trong luồng dọc nên dùng hiệu ứng mở khung bình thường */
+  .js #chuong-trinh .pg-v3 .sk-more .fx .ph-in,.js #chuong-trinh .pg-v3 .hs-track .fx .ph-in{clip-path:inset(10% 8% 10% 8%)}
+  .js #chuong-trinh .pg-v3 .fx.is-in .ph-in{clip-path:inset(0 0 0 0)}
+}
+@media (max-width:860px){
+  /* ảnh ngang so le, chồng mép nhẹ — nhịp sân khấu nhiều tầng */
+  #chuong-trinh .pg-v3 .ph.m-off-r{width:88%!important;justify-self:end}
+  #chuong-trinh .pg-v3 .ph.m-off-l{width:88%!important;justify-self:start}
+  #chuong-trinh .pg-v3 .ph.m-off-r+.ph.m-off-l,#chuong-trinh .pg-v3 .ph.m-off-l+.ph.m-off-r{margin-top:-30px!important;z-index:2}
+  #chuong-trinh .pg-v3 .ph.m-hero+.ph.m-off-r{margin-top:-34px!important;z-index:2}
+  /* cặp ảnh ngang nhỏ, vẫn đủ khung */
+  #chuong-trinh .pg-v3 .ph.m-pair-b{margin-top:26px!important}
+  #chuong-trinh .pg-v3 .ph.m-pair-a{margin-bottom:-26px!important}
+  #chuong-trinh .pg-v3 .ph.m-half .ph-no{left:7px;bottom:6px;font-size:10px;letter-spacing:.12em}
+  #chuong-trinh .pg-v3 .ph.m-half .ph-no::before{width:8px;margin-right:4px}
+}
+@media (max-width:860px){
+  /* ảnh bị ảnh sau chồng mép: đẩy số khung lên cho khỏi bị che */
+  #chuong-trinh .pg-v3 .ph:has(+ .ph.m-off-r) .ph-no,#chuong-trinh .pg-v3 .ph.m-off-r:has(+ .ph.m-off-l) .ph-no{bottom:42px}
+}
+
+/* 01/12 — Truyền hình: ảnh dọc thành hàng vuốt ngang trên điện thoại (máy tính: như cũ) */
+.m-swipe{display:contents}
+.m-swipe-hint{display:none}
+@media (max-width:860px){
+  #chuong-trinh .pg-v3 .m-swipe{display:flex;grid-column:1 / -1;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 calc(var(--gut) * -1);padding:0 var(--gut) 4px;scroll-padding-inline:var(--gut);scrollbar-width:none;min-width:0}
+  #chuong-trinh .pg-v3 .m-swipe::-webkit-scrollbar{display:none}
+  #chuong-trinh .pg-v3 .m-swipe .ph{flex:0 0 64%!important;width:64%!important;margin:0!important;scroll-snap-align:start;justify-self:auto}
+  .js #chuong-trinh .pg-v3 .m-swipe .fx{opacity:1;transform:none}
+  .js #chuong-trinh .pg-v3 .m-swipe .fx .ph-in{clip-path:none}
+  .js #chuong-trinh .pg-v3 .m-swipe .fx img{transform:none}
+  #chuong-trinh .pg-v3 .m-swipe-hint{display:block;grid-column:1 / -1;margin:-4px 0 0;font:600 12px/1.4 var(--sans);
+    letter-spacing:.18em;text-transform:uppercase;color:var(--acc)}
+}
