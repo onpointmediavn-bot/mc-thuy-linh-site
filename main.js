@@ -249,3 +249,37 @@
   addEventListener('resize', () => { size(); req(); });
   addEventListener('load', () => { size(); req(); });
 })();
+
+/* 01/12 — con số phần Hồ sơ chạy tăng dần khi cuộn tới (500+, 5+). Tắt chuyển động: hiện số cuối ngay. */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.facts dt'));
+  if (!els.length) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = els.map(function (el) {
+    var t = el.textContent.trim(), m = t.match(/^(\D*)(\d[\d.,]*)(.*)$/);
+    if (!m) return null;
+    var n = parseInt(m[2].replace(/[.,]/g, ''), 10);
+    return { el: el, pre: m[1], n: n, suf: m[3], done: false };
+  }).filter(Boolean);
+  if (reduce || !('IntersectionObserver' in window)) return;
+  items.forEach(function (o) { o.el.style.fontVariantNumeric = 'tabular-nums'; o.el.textContent = o.pre + '0' + o.suf; });
+  function run(o) {
+    if (o.done) return; o.done = true;
+    var dur = 1800 + Math.min(o.n, 600), t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      o.el.textContent = o.pre + Math.round(o.n * e) + o.suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      items.forEach(function (o) { if (o.el === x.target) run(o); });
+      io.unobserve(x.target);
+    });
+  }, { threshold: 0.6 });
+  items.forEach(function (o) { io.observe(o.el); });
+})();
