@@ -905,3 +905,16 @@ body.lx-open .opt-switch{display:none}
   .sc-sk .sk-hint{align-self:flex-start}
   .sc-don .don-cap{align-self:stretch}
 }
+
+/* 30/11 — 4 con số ở Hồ sơ: lưới 2×2 */
+.facts.facts-4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+.facts.facts-4 div,.facts.facts-4 div+div{padding:20px 20px 18px 0;margin:0;border-left:0}
+.facts.facts-4 div:nth-child(even){padding-left:24px;border-left:1px solid rgba(233,201,139,.2)}
+.facts.facts-4 div:nth-child(n+3){border-top:1px solid rgba(233,201,139,.14)}
+.facts.facts-4 dd{max-width:26ch}
+@media (max-width:860px){
+  .facts.facts-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts.facts-4 div:nth-child(even){padding-left:14px}
+  .facts.facts-4 div{padding-right:10px}
+  .facts.facts-4 dd{margin-left:0;margin-right:0}
+}
