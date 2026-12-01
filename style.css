@@ -1254,3 +1254,21 @@ body.lx-open .opt-switch{display:none}
   html #chuong-trinh .pg-v3.ep-ngang .sc-fr .ph.ph.ph.ph.ph,html #chuong-trinh .pg-v3.ep-ngang .sc-fr .fr-cap.fr-cap.fr-cap.fr-cap{
     margin:0!important;width:var(--w)!important;height:var(--h)!important;left:var(--x)!important;top:var(--y)!important;justify-self:auto!important}
 }
+
+/* ===== CONCEPT TÁCH NỀN: khối co-ngang — điện thoại hiện ngang như máy tính ===== */
+@media (max-width:860px){
+  .co-block.co-ngang{grid-template-columns:1fr 18%;grid-template-rows:1fr;gap:6px;height:auto;aspect-ratio:1180/680;margin-bottom:56px}
+  .co-block.co-ngang.co-right{grid-template-columns:18% 1fr}
+  .co-block.co-ngang .co-main{grid-row:1;grid-column:1;height:100%}
+  .co-block.co-ngang.co-right .co-main{grid-column:2}
+  .co-block.co-ngang .co-thumbs{grid-row:1;grid-column:2;grid-template-columns:1fr;grid-auto-rows:1fr;gap:6px}
+  .co-block.co-ngang.co-right .co-thumbs{grid-column:1}
+  .co-block.co-ngang .co-thumbs button{aspect-ratio:auto}
+  .co-block.co-ngang .co-cut{top:auto;bottom:0;left:-1%;height:80%;max-width:44%}
+  .co-block.co-ngang.co-right .co-cut{left:auto;right:-1%}
+  .co-block.co-ngang .co-cap{top:auto;bottom:0;left:0;right:calc(18% + 6px);padding:0 10px 10px 36%;text-align:left}
+  .co-block.co-ngang.co-right .co-cap{left:calc(18% + 6px);right:0;padding:0 36% 10px 10px;text-align:right}
+  .co-block.co-ngang .co-cap span{font-size:8px;letter-spacing:.18em}
+  .co-block.co-ngang .co-cap h3{font-size:clamp(13px,4.2vw,20px);margin:2px 0 0}
+  .co-block.co-ngang .co-cap p{font-size:11px}
+}
