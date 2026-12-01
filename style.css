@@ -1293,3 +1293,6 @@ body.lx-open .opt-switch{display:none}
 .co-nocut .co-cap::before{left:-6%}
 @media (max-width:860px){.co-cap::before{right:0}.co-right .co-cap::before,.co-nocut .co-cap::before{left:0}}
 @media (max-width:860px){.co-cap span{white-space:nowrap}.co-cap span::before{display:none}}
+
+/* 01/12: 4 lĩnh vực (thêm Đào tạo) — vừa 1 dòng trên điện thoại */
+@media (max-width:860px){.hc-copy{min-width:0;max-width:100%}.hc-fields{font-size:clamp(13px,3.85vw,17px);gap:0 7px}.hc-fields span+span::before{margin-right:7px}}
