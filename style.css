@@ -1314,3 +1314,20 @@ body.lx-open .opt-switch{display:none}
   .pt-logos>li:nth-last-child(2):nth-child(6n+1){grid-column:5/span 2}}
 @media (max-width:860px){.pt-logos{grid-template-columns:repeat(6,minmax(0,1fr))}.pt-logos>li{grid-column:span 2}
   .pt-logos>li:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}}
+
+/* 01/12: nút liên hệ (phần Liên hệ) + cụm nút nổi góc phải */
+.ct-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:560px}
+.cb{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid rgba(221,227,238,.45);border-radius:999px;color:#eef1f7;text-decoration:none;font:600 13px/1 var(--sans,inherit);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.04);transition:background .3s,color .3s,border-color .3s}
+.cb svg{width:18px;height:18px;fill:currentColor;flex:none}
+.cb:hover,.cb:focus-visible{background:#DDE3EE;color:#060A22;border-color:#DDE3EE}
+.ct-btns .cb-phone{background:#DDE3EE;color:#060A22;border-color:#DDE3EE}
+.ct-btns .cb-phone:hover{background:#fff}
+.quick-ct{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.quick-ct .cb{width:48px;height:48px;padding:0;justify-content:center;background:rgba(6,10,34,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 24px -10px rgba(0,0,0,.7)}
+.quick-ct .cb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.quick-ct .cb-phone{background:#DDE3EE;color:#060A22}
+@media (max-width:860px){.ct-btns .cb{flex:1 1 calc(50% - 5px);justify-content:center;padding:0 12px}.quick-ct{right:12px;bottom:12px;gap:8px}.quick-ct .cb{width:44px;height:44px}}
+@media print{.quick-ct{display:none}}
+@media (max-width:860px){.quick-ct .cb-mail,.quick-ct .cb-fb{display:none}}
+.quick-ct{transition:opacity .35s,transform .35s}
+.quick-ct.is-off{opacity:0;transform:translateY(12px);pointer-events:none}
