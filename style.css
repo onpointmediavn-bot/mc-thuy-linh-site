@@ -1331,3 +1331,17 @@ body.lx-open .opt-switch{display:none}
 @media (max-width:860px){.quick-ct .cb-mail,.quick-ct .cb-fb{display:none}}
 .quick-ct{transition:opacity .35s,transform .35s}
 .quick-ct.is-off{opacity:0;transform:translateY(12px);pointer-events:none}
+
+/* 01/12: chữ phần 1 (màn đầu) + phần 2 (Hồ sơ) — mạ bạc ánh kim, lấp lánh */
+:root{--silver:linear-gradient(100deg,#aeb6c6 0%,#f7f9fd 14%,#c3cad8 28%,#ffffff 42%,#b4bccb 56%,#eef2f8 70%,#bcc4d3 84%,#ffffff 100%)}
+.hc-name,.hc-name em,.hc-eyebrow,.hc-fields span,#ho-so .eyebrow,#h-about,#ho-so .about-bio,#ho-so .facts dt,#ho-so .facts dd{
+  background:var(--silver);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;padding-block:.18em .06em;
+  animation:bac-lap-lanh 7s linear infinite;filter:drop-shadow(0 1px 0 rgba(255,255,255,.12)) drop-shadow(0 0 14px rgba(200,212,236,.22))}
+.hc-name em{display:inline-block}
+.hc-fields span{display:inline-block}
+#ho-so .about-bio{filter:drop-shadow(0 0 8px rgba(200,212,236,.15))}
+@keyframes bac-lap-lanh{0%{background-position:0% 50%}100%{background-position:260% 50%}}
+@media (prefers-reduced-motion:reduce){.hc-name,.hc-name em,.hc-eyebrow,.hc-fields span,#ho-so .eyebrow,#h-about,#ho-so .about-bio,#ho-so .facts dt,#ho-so .facts dd{animation:none;background-position:30% 50%}}
+@media (max-width:360px){.hc-fields{flex-wrap:wrap;justify-content:center;row-gap:2px}}
+@media (max-width:360px){.co-cap span{white-space:normal;max-width:100%}.co-cap{max-width:calc(100% - 8px)}}
