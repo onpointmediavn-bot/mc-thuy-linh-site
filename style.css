@@ -1308,3 +1308,9 @@ body.lx-open .opt-switch{display:none}
 /* 01/12: cột ảnh phụ có ảnh dọc → hàng cao theo tỉ lệ ảnh (máy tính + Truyền hình ép ngang) */
 @media (min-width:861px){.co-thumbs.co-doc{grid-template-rows:var(--rows);grid-auto-rows:auto}}
 @media (max-width:860px){.co-block.co-ngang .co-thumbs.co-doc{grid-template-rows:var(--rows);grid-auto-rows:auto}}
+
+/* 01/12: 32 logo — hàng cuối chỉ 2 logo → căn giữa (lưới chia đôi cột, mỗi logo chiếm 2 cột con) */
+@media (min-width:1101px){.pt-logos{grid-template-columns:repeat(12,minmax(0,1fr))}.pt-logos>li{grid-column:span 2}
+  .pt-logos>li:nth-last-child(2):nth-child(6n+1){grid-column:5/span 2}}
+@media (max-width:860px){.pt-logos{grid-template-columns:repeat(6,minmax(0,1fr))}.pt-logos>li{grid-column:span 2}
+  .pt-logos>li:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}}
