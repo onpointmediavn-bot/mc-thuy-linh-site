@@ -1225,3 +1225,32 @@ body.lx-open .opt-switch{display:none}
 }
 .co-note{max-width:1180px;margin:0 auto 40px;padding:14px 18px;font:13px/1.6 var(--sans);color:var(--muted);
   border:1px solid rgba(228,234,246,.18);background:rgba(6,10,34,.5)}
+
+/* ===== CONCEPT TÁCH NỀN: ÉP NGANG phần Truyền hình trên điện thoại ===== */
+@media (max-width:860px){
+  /* KIỂU NGANG: dựng lại khung hình như máy tính, thu nhỏ vừa bề ngang điện thoại */
+  html #chuong-trinh .pg-v3.ep-ngang .sc-fr{display:block!important;position:relative;width:100%!important;aspect-ratio:var(--fr)!important;
+    margin:0!important;padding:0!important}
+  html #chuong-trinh .pg-v3.ep-ngang .sc-fr>.ph,html #chuong-trinh .pg-v3.ep-ngang .sc-fr .m-swipe>.ph,html #chuong-trinh .pg-v3.ep-ngang .sc-fr>.fr-cap{
+    position:absolute!important;left:var(--x)!important;top:var(--y)!important;width:var(--w)!important;height:var(--h)!important;
+    margin:0!important;aspect-ratio:auto!important;max-width:none!important;flex:none!important;border-radius:0!important;
+    grid-column:auto!important;justify-self:auto!important;transform:none;z-index:1}
+  html #chuong-trinh .pg-v3.ep-ngang .ph .ph-in{border-radius:0!important}
+  html #chuong-trinh .pg-v3.ep-ngang .sc-fr .m-swipe{display:contents!important}
+  html #chuong-trinh .pg-v3.ep-ngang .m-swipe-hint,html #chuong-trinh .pg-v3.ep-ngang .ph-no{display:none!important}
+  html #chuong-trinh .pg-v3.ep-ngang .ph{box-shadow:0 0 0 1px rgba(140,165,255,.14),0 0 18px -4px rgba(55,90,235,.7)!important}
+  html #chuong-trinh .pg-v3.ep-ngang .fr-cap{display:flex!important;flex-direction:column;justify-content:flex-end;padding:0!important;container-type:size;
+    order:0;text-align:left!important;background:radial-gradient(120% 90% at 0% 100%,rgba(60,90,220,.34),rgba(6,10,36,0) 70%)!important}
+  html #chuong-trinh .pg-v3.ep-ngang.is-flip .fr-cap{text-align:right!important}
+  html #chuong-trinh .pg-v3.ep-ngang .fr-cap-in{padding:clamp(6px,7cqw,12px)}
+  html #chuong-trinh .pg-v3.ep-ngang .fr-cap .pg-title{font-size:clamp(11px,min(13cqw,11cqh),20px)!important;line-height:1.15}
+  html #chuong-trinh .pg-v3.ep-ngang .fr-cap .pg-title.is-long{font-size:clamp(9.5px,min(10cqw,9cqh),16px)!important}
+  html #chuong-trinh .pg-v3.ep-ngang .fr-cap .pg-sub{font-size:clamp(9px,min(8cqw,8cqh),13px);margin-top:3px}
+  html #chuong-trinh .pg-v3.ep-ngang .fr-cap .pg-meta{display:none}
+  html #chuong-trinh .pg-v3.ep-ngang{margin:44px 0}
+}
+@media (max-width:860px){
+  /* kiểu Ngang: thắng các luật chồng mép của kiểu Dọc (margin âm, bề ngang %) */
+  html #chuong-trinh .pg-v3.ep-ngang .sc-fr .ph.ph.ph.ph.ph,html #chuong-trinh .pg-v3.ep-ngang .sc-fr .fr-cap.fr-cap.fr-cap.fr-cap{
+    margin:0!important;width:var(--w)!important;height:var(--h)!important;left:var(--x)!important;top:var(--y)!important;justify-self:auto!important}
+}

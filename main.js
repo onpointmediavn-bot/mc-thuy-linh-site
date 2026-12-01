@@ -287,7 +287,7 @@
 /* 01/12 — ĐIỆN THOẠI: nút chọn kiểu xem ảnh chương trình — "Dọc" (khung sân khấu) / "Ngang" (như máy tính). Nhớ lựa chọn. */
 (function () {
   var progs = document.getElementById('chuong-trinh');
-  if (!progs || !progs.querySelector('.sc-fr')) return;
+  if (!progs || !progs.querySelector('.pg-v3:not(.ep-ngang) .sc-fr')) return;
   var root = document.documentElement, KEY = 'mcl-view';
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
