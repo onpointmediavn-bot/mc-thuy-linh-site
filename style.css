@@ -1301,3 +1301,6 @@ body.lx-open .opt-switch{display:none}
 .hc-cut,.about-art img{bottom:3px;clip-path:inset(-40% -40% 0 -40%);
   -webkit-mask-image:linear-gradient(#000 92%,rgba(0,0,0,.55) 97.5%,transparent);mask-image:linear-gradient(#000 92%,rgba(0,0,0,.55) 97.5%,transparent);
   filter:drop-shadow(0 0 26px rgba(0,0,0,.45))}
+
+/* 01/12: mục Xem thêm chỉ có 2 chương trình → 2 cột căn giữa trên máy tính */
+@media (min-width:861px){.js .more.is-open .more-grid:has(> li:nth-child(2):last-child),html:not(.js) .more-grid:has(> li:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:1040px;margin-inline:auto}}
