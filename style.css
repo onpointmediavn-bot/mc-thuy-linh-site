@@ -1296,3 +1296,8 @@ body.lx-open .opt-switch{display:none}
 
 /* 01/12: 4 lĩnh vực (thêm Đào tạo) — vừa 1 dòng trên điện thoại */
 @media (max-width:860px){.hc-copy{min-width:0;max-width:100%}.hc-fields{font-size:clamp(13px,3.85vw,17px);gap:0 7px}.hc-fields span+span::before{margin-right:7px}}
+
+/* 01/12: chân ảnh tách nền màn đầu + Hồ sơ nằm GỌN trong viền khung vòm (không đè lên viền), mép dưới tan nhẹ */
+.hc-cut,.about-art img{bottom:3px;clip-path:inset(-40% -40% 0 -40%);
+  -webkit-mask-image:linear-gradient(#000 92%,rgba(0,0,0,.55) 97.5%,transparent);mask-image:linear-gradient(#000 92%,rgba(0,0,0,.55) 97.5%,transparent);
+  filter:drop-shadow(0 0 26px rgba(0,0,0,.45))}
