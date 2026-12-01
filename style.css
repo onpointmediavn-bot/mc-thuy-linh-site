@@ -1363,3 +1363,11 @@ body.lx-open .opt-switch{display:none}
 @keyframes bac-loe{0%{background-position:120% 0,0 0}60%,100%{background-position:-120% 0,0 0}}
 @media (prefers-reduced-motion:reduce){.hc-name,.hc-name em,.hc-eyebrow,.hc-fields span,#ho-so .eyebrow,#h-about,#ho-so .about-bio,#ho-so .facts dt,#ho-so .facts dd{animation:none}}
 #ho-so .about-bio{background:none;-webkit-text-fill-color:#e9edf4;color:#e9edf4;animation:none;filter:drop-shadow(0 0 6px rgba(220,230,250,.18))}
+
+/* 01/12: Liên hệ không còn ảnh → căn giữa, tiêu đề lớn */
+.contact{display:flex!important;justify-content:center;text-align:center}
+.contact .contact-copy{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;align-items:center}
+#h-contact{font-size:clamp(2.6rem,7vw,6rem);line-height:1.12;max-width:none;padding-block:.18em .06em;margin-bottom:.35em}
+.ct-btns{justify-content:center;margin-inline:auto}
+@media (max-width:860px){#h-contact{font-size:clamp(2.3rem,11vw,3.4rem)}}
+.contact{min-height:0!important;padding-block:clamp(72px,10vw,140px)!important}
