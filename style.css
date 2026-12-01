@@ -1371,3 +1371,8 @@ body.lx-open .opt-switch{display:none}
 .ct-btns{justify-content:center;margin-inline:auto}
 @media (max-width:860px){#h-contact{font-size:clamp(2.3rem,11vw,3.4rem)}}
 .contact{min-height:0!important;padding-block:clamp(72px,10vw,140px)!important}
+
+/* 01/12: điện thoại cũng xếp logo 6 cột như máy tính */
+@media (max-width:1100px){.pt-logos{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:6px!important}
+  .pt-logos>li{grid-column:span 2!important;padding:12% 8%!important}
+  .pt-logos>li:nth-last-child(2):nth-child(6n+1){grid-column:5/span 2!important}}
