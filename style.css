@@ -1345,3 +1345,21 @@ body.lx-open .opt-switch{display:none}
 @media (prefers-reduced-motion:reduce){.hc-name,.hc-name em,.hc-eyebrow,.hc-fields span,#ho-so .eyebrow,#h-about,#ho-so .about-bio,#ho-so .facts dt,#ho-so .facts dd{animation:none;background-position:30% 50%}}
 @media (max-width:360px){.hc-fields{flex-wrap:wrap;justify-content:center;row-gap:2px}}
 @media (max-width:360px){.co-cap span{white-space:normal;max-width:100%}.co-cap{max-width:calc(100% - 8px)}}
+
+/* 01/12 (2): bạc đánh bóng kiểu chrome — dải sáng/tối rõ + vệt loé chạy qua */
+.hc-name,.hc-name em,.hc-eyebrow,.hc-fields span,#ho-so .eyebrow,#h-about,#ho-so .about-bio,#ho-so .facts dt,#ho-so .facts dd{
+  background:
+    linear-gradient(105deg,transparent 0%,transparent 40%,rgba(255,255,255,.95) 47%,#fff 50%,rgba(255,255,255,.95) 53%,transparent 60%,transparent 100%),
+    linear-gradient(180deg,#ffffff 0%,#e9edf3 18%,#a9b0bc 38%,#f4f6fa 52%,#7d8594 64%,#c9ced8 80%,#ffffff 100%);
+  background-size:300% 100%,100% 100%;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:bac-loe 5.5s ease-in-out infinite;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(220,230,250,.28))}
+#ho-so .about-bio,.hc-fields span,#ho-so .facts dd,.hc-eyebrow,#ho-so .eyebrow{
+  background:
+    linear-gradient(105deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),
+    linear-gradient(180deg,#ffffff 0%,#dfe4ec 45%,#b7bec9 60%,#f2f4f8 100%);
+  background-size:300% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text}
+@keyframes bac-loe{0%{background-position:120% 0,0 0}60%,100%{background-position:-120% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.hc-name,.hc-name em,.hc-eyebrow,.hc-fields span,#ho-so .eyebrow,#h-about,#ho-so .about-bio,#ho-so .facts dt,#ho-so .facts dd{animation:none}}
+#ho-so .about-bio{background:none;-webkit-text-fill-color:#e9edf4;color:#e9edf4;animation:none;filter:drop-shadow(0 0 6px rgba(220,230,250,.18))}
