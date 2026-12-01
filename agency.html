@@ -337,6 +337,8 @@
   <a class="to-top" href="#top">Về đầu trang ↑</a>
 <div class="proxi-credit-wrap"><!-- proxi:credit --><span class="proxi-credit"><img src="assets/proxi/proxi-logo.png" width="244" height="200" alt="Logo ProXi - Profile Xịn" loading="lazy"><span>Thiết kế &amp; phát triển bởi<br><b>ProXi - Profile Xịn</b></span></span><!-- /proxi:credit --></div></footer>
 
+<script>/* 01/12: ảnh tải hỏng (mạng yếu/Safari) → tự tải lại tối đa 2 lần */document.addEventListener('error',function(e){var i=e.target;if(i.tagName!=='IMG')return;var n=+(i.dataset.thu||0);if(n>=2)return;i.dataset.thu=n+1;setTimeout(function(){var q='r='+Date.now();function f(u){return u.split(',').map(function(x){x=x.trim();var p=x.split(' ');p[0]=p[0].split('?')[0]+'?'+q;return p.join(' ')}).join(', ')}if(i.srcset)i.srcset=f(i.srcset);i.src=i.src.split('?')[0]+'?'+q;var s=i.parentNode&&i.parentNode.tagName==='PICTURE'?i.parentNode.querySelectorAll('source'):[];for(var k=0;k<s.length;k++)if(s[k].srcset)s[k].srcset=f(s[k].srcset)},800*(n+1))},true);</script>
+
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn" hidden>
   <figure class="lx-fig"><figcaption class="lx-cap"><span class="lx-title"></span><span class="lx-count"></span></figcaption></figure>
